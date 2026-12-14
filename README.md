@@ -69,7 +69,7 @@ cd web; npm ci; npm run build; cd ..     # builds the UI into src\FormRelay.Api\
 dotnet run --project src\FormRelay.Api   # http://localhost:5105 (Development: first sign-in becomes admin)
 ```
 
-`npm run dev` in `web/` runs the UI with hot reload and proxies `/api` to the running API. Run `dotnet test` and `npm run lint` before pushing.
+`npm run dev` in `web/` runs the UI with hot reload and proxies `/api` to the running API. It listens on localhost only; do not start it with `--host` or tunnel it, because a network-reachable Vite dev server can be attacked. Run `dotnet test` and `npm run lint` before pushing.
 
 Settings are normal ASP.NET configuration keys. On an installed server they live in `C:\ProgramData\FormRelay\config.json` (outside the program folder, so updates never touch them); in development use `dotnet user-secrets` or `appsettings.Development.json`. Do **not** set `ASPNETCORE_ENVIRONMENT` on a server.
 
